@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidráulica Aplicada ao Abastecimento de Água em Loteamentos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1e3a8a;
+            background: linear-gradient(135deg, #e0f2fe 0%, #b3e5fc 50%, #81d4fa 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #0d47a1 0%, #1565c0 50%, #1976d2 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 10px 10px 0 0;
+            margin: -20px -20px 30px -20px;
+            box-shadow: 0 4px 15px rgba(13, 71, 161, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h2 {
+            font-size: 1.3em;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .water-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #81d4fa;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .toc {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid #2196f3;
+            margin-bottom: 30px;
+        }
+
+        .toc h2 {
+            color: #0d47a1;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            text-align: center;
+            border-bottom: 2px solid #2196f3;
+            padding-bottom: 10px;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .toc li {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.15);
+            transition: all 0.3s ease;
+            border-left: 4px solid #2196f3;
+        }
+
+        .toc li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.25);
+            background: #f8f9fa;
+        }
+
+        .toc a {
+            color: #1565c0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+        }
+
+        .toc a:before {
+            content: "💧";
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .toc a:hover {
+            color: #0d47a1;
+        }
+
+        .chapter {
+            margin-bottom: 40px;
+        }
+
+        .chapter h2 {
+            color: #0d47a1;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 8px;
+            border-left: 5px solid #2196f3;
+        }
+
+        .chapter h3 {
+            color: #1565c0;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+            padding: 10px;
+            background: #f3f8ff;
+            border-radius: 5px;
+            border-left: 3px solid #42a5f5;
+        }
+
+        .chapter h4 {
+            color: #1976d2;
+            font-size: 1.2em;
+            margin: 20px 0 10px 0;
+            padding: 8px;
+            background: #fafcff;
+            border-radius: 3px;
+        }
+
+        .chapter p {
+            margin-bottom: 15px;
+            text-align: justify;
+            padding: 0 10px;
+        }
+
+        .example {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border: 2px solid #ff9800;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.15);
+        }
+
+        .example h4 {
+            color: #e65100;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            background: none;
+            padding: 0;
+        }
+
+        .example-problem {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ff9800;
+        }
+
+        .example-solution {
+            display: none;
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #ddd;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 1000px; }
+        }
+
+        .show-solution-btn {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(255, 152, 0, 0.3);
+        }
+
+        .show-solution-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+            background: linear-gradient(135deg, #f57c00 0%, #ef6c00 100%);
+        }
+
+        .back-to-index {
+            background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 500;
+            margin: 30px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(33, 150, 243, 0.3);
+        }
+
+        .back-to-index:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .data-table tr:hover {
+            background: #e3f2fd;
+        }
+
+        .formula {
+            background: #f0f8ff;
+            border: 1px solid #4fc3f7;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            color: #0277bd;
+            text-align: center;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .prefacio {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border: 2px solid #9c27b0;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            font-style: italic;
+        }
+
+        .prefacio h2 {
+            color: #6a1b9a;
+            margin-bottom: 15px;
+        }
+
+        .referencias {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .referencias h2 {
+            color: #f57f17;
+            margin-bottom: 20px;
+        }
+
+        .referencias p {
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .sobre {
+            background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .sobre h2 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .toc li {
+                padding: 10px;
+            }
+            
+            .chapter h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="water-icon">💧</div>
+            <h1>HIDRÁULICA APLICADA AO ABASTECIMENTO DE ÁGUA EM LOTEAMENTOS</h1>
+            <h2>Um Guia Prático para Estudantes de Engenharia Civil</h2>
+        </div>
+
+        <!-- ÍNDICE -->
+        <div id="indice" class="section active">
+            <div class="toc">
+                <h2>📚 SUMÁRIO</h2>
+                <ul>
+                    <li><a href="#" onclick="showSection('prefacio')">Prefácio</a></li>
+                    <li><a href="#" onclick="showSection('capitulo1')">Capítulo 1 - Fundamentos do Ciclo Artificial da Água</a></li>
+                    <li><a href="#" onclick="showSection('capitulo2')">Capítulo 2 - Captação de Água</a></li>
+                    <li><a href="#" onclick="showSection('capitulo3')">Capítulo 3 - Consumo de Água e Dimensionamento</a></li>
+                    <li><a href="#" onclick="showSection('capitulo4')">Capítulo 4 - Fatores que Influenciam o Consumo</a></li>
+                    <li><a href="#" onclick="showSection('capitulo5')">Capítulo 5 - Variações de Consumo (K1, K2 e K3)</a></li>
+                    <li><a href="#" onclick="showSection('capitulo6')">Capítulo 6 - Adutoras</a></li>
+                    <li><a href="#" onclick="showSection('referencias')">Referências</a></li>
+                    <li><a href="#" onclick="showSection('sobre')">Sobre este Ebook</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PREFÁCIO -->
+        <div id="prefacio" class="section">
+            <div class="prefacio">
+                <h2>📖 PREFÁCIO</h2>
+                <p>Este ebook foi desenvolvido especialmente para estudantes de primeiro ano de Engenharia Civil que estão iniciando seus estudos em hidráulica aplicada ao abastecimento de água. O objetivo é apresentar de forma clara e didática os conceitos fundamentais necessários para compreender e projetar sistemas de abastecimento de água em loteamentos urbanos, fornecendo uma base sólida para o desenvolvimento profissional na área de saneamento básico.</p>
+                
+                <p>Cada capítulo contém explicações detalhadas dos conceitos teóricos, seguidas de exemplos práticos resolvidos passo a passo, sempre contextualizados com situações reais que o futuro engenheiro encontrará em sua prática profissional. O conteúdo está alinhado com as normas técnicas brasileiras vigentes, preparando o estudante para aplicar os conhecimentos de forma consistente com as práticas da engenharia nacional.</p>
+            </div>
+            <button class="back-to-index" onclick="showSection('indice')">🏠 Voltar ao Índice</button>
+        </div>
+
+        <!-- CAPÍTULO 1 -->
+        <div id="capitulo1" class="section">
+            <div class="chapter">
+                <h2>CAPÍTULO 1: FUNDAMENTOS DO CICLO ARTIFICIAL DA ÁGUA</h2>
+                
+                <h3>1.1 Introdução</h3>
+                <p>O <strong>ciclo artificial da água</strong> representa uma das mais importantes intervenções humanas no meio ambiente, constituindo um sistema complexo e integrado que visa garantir o abastecimento contínuo de água potável para a população urbana, ao mesmo tempo em que promove o tratamento adequado dos efluentes gerados pelo uso doméstico, comercial e industrial. Este ciclo é fundamental para a manutenção da qualidade de vida nas cidades modernas e para a preservação dos recursos hídricos naturais.</p>
+
+                <p>Diferentemente do ciclo natural da água, que ocorre espontaneamente na natureza através dos processos de evaporação, condensação, precipitação e infiltração, o ciclo artificial requer planejamento, investimentos significativos em infraestrutura e operação contínua por parte de profissionais especializados. A compreensão deste ciclo é essencial para estudantes de engenharia civil, pois eles serão responsáveis pelo projeto, construção e manutenção dos sistemas que compõem esta infraestrutura vital.</p>
+
+                <h3>1.2 Etapas do Ciclo Artificial</h3>
+                <p>O ciclo artificial da água é composto por nove etapas principais, cada uma desempenhando um papel específico e fundamental para o funcionamento adequado do sistema como um todo. A falha em qualquer uma dessas etapas pode comprometer todo o sistema de abastecimento e saneamento de uma comunidade.</p>
+
+                <h4>1.2.1 Captação</h4>
+                <p>A captação constitui o ponto de partida do ciclo artificial, sendo o processo pelo qual a água é retirada de sua fonte natural para iniciar sua jornada através do sistema de abastecimento. Esta etapa envolve a construção de estruturas específicas que permitem a coleta da água de rios, lagos, aquíferos ou outras fontes hídricas, sempre respeitando os aspectos legais relacionados ao uso de recursos hídricos e considerando a sustentabilidade do manancial.</p>
+
+                <h4>1.2.2 Tratamento de Água</h4>
+                <p>Na Estação de Tratamento de Água (ETA), a água bruta captada do manancial passa por uma série de processos físicos, químicos e biológicos criteriosamente planejados para remover impurezas, organismos patogênicos e substâncias que possam representar riscos à saúde humana ou tornar a água inadequada para consumo.</p>
+
+                <h4>1.2.3 Estação Elevatória</h4>
+                <p>As estações elevatórias desempenham um papel crucial no sistema de abastecimento, utilizando conjuntos de bombas e motores para impulsionar a água tratada através das tubulações, vencendo desníveis topográficos e garantindo que a água chegue aos reservatórios de distribuição com pressão adequada.</p>
+
+                <h4>1.2.4 Reservatório</h4>
+                <p>Os reservatórios constituem elementos fundamentais do sistema de abastecimento, desempenhando múltiplas funções que vão além do simples armazenamento de água tratada. Eles atuam como reguladores das variações de consumo ao longo do dia, mantêm pressões adequadas na rede de distribuição durante os períodos de maior demanda e garantem reserva estratégica para situações de emergência.</p>
+
+                <h4>1.2.5 Distribuição</h4>
+                <p>O sistema de distribuição é composto por uma extensa rede de tubulações que transporta a água tratada dos reservatórios até os pontos de consumo final, incluindo residências, estabelecimentos comerciais, indústrias e equipamentos públicos.</p>
+
+                <h4>1.2.6 Consumo</h4>
+                <p>O consumo representa a utilização efetiva da água tratada pela população para satisfazer suas necessidades básicas de sobrevivência, higiene, alimentação e atividades socioeconômicas.</p>
+
+                <h4>1.2.7 Coleta de Esgoto</h4>
+                <p>A rede coletora de esgoto representa a primeira etapa do sistema de esgotamento sanitário, sendo responsável por coletar os efluentes gerados pelo uso da água nas residências, comércios e indústrias, transportando-os através de um sistema de tubulações até as estações de tratamento.</p>
+
+                <h4>1.2.8 Tratamento de Esgoto</h4>
+                <p>Na Estação de Tratamento de Esgoto (ETE), os efluentes coletados passam por processos de tratamento que visam remover poluentes físicos, químicos e biológicos antes do lançamento no corpo receptor.</p>
+
+                <h4>1.2.9 Lançamento Final</h4>
+                <p>O lançamento final representa o retorno da água ao meio ambiente após seu uso e tratamento adequado, fechando o ciclo artificial e permitindo que a água retorne ao ciclo natural.</p>
+
+                <h3>1.3 Importância do Ciclo Fechado</h3>
+                <p>Este sistema forma um ciclo fechado sustentável onde a água é utilizada de forma racional e responsável, os efluentes são tratados adequadamente antes do retorno ao meio ambiente, e a capacidade de renovação dos recursos hídricos naturais é respeitada.</p>
+
+                <div class="example">
+                    <h4>💡 Exemplo Resolvido 1.1</h4>
+                    <div class="example-problem">
+                        <p><strong>Contexto:</strong> Você está trabalhando como estagiário em uma empresa de saneamento e precisa analisar o balanço hídrico de um pequeno loteamento residencial para verificar se o sistema está funcionando adequadamente.</p>
+                        
+                        <p><strong>Problema:</strong> Um loteamento residencial possui 200 famílias, com média de 4 habitantes por família. O consumo médio de água é de 150 litros por habitante por dia. Considerando que nem toda a água consumida se transforma em esgoto (devido a irrigação de jardins, evaporação, etc.), o coeficiente de retorno do esgoto é de 0,80. Calcule:</p>
+                        
+                        <p>a) O consumo total diário de água do loteamento<br>
+                        b) O volume diário de esgoto gerado<br>
+                        c) A vazão média de esgoto em L/s</p>
+                    </div>
+                    
+                    <button class="show-solution-btn" onclick="toggleSolution('sol1_1')">🔍 Clique para ver a resposta</button>
+                    
+                    <div id="sol1_1" class="example-solution">
+                        <p><strong>Solução:</strong></p>
+                        <p>Para resolver este problema, vamos aplicar os conceitos fundamentais do ciclo artificial da água, especificamente a relação entre consumo de água e geração de esgoto.</p>
+                        
+                        <p><strong>a) Consumo total diário de água:</strong></p>
+                        <p>Primeiro, calculamos a população total:<br>
+                        População = 200 famílias × 4 habitantes/família = 800 habitantes</p>
+                        
+                        <p>Em seguida, aplicamos a fórmula do consumo diário:<br>
+                        Consumo diário = População × Consumo per capita<br>
+                        Consumo diário = 800 habitantes × 150 L/hab.dia = 120.000 L/dia</p>
+                        
+                        <p><strong>b) Volume diário de esgoto gerado:</strong></p>
+                        <p>O volume de esgoto é calculado aplicando o coeficiente de retorno:<br>
+                        Volume de esgoto = Consumo diário × Coeficiente de retorno<br>
+                        Volume de esgoto = 120.000 L/dia × 0,80 = 96.000 L/dia</p>
+                        
+                        <p><strong>c) Vazão média de esgoto em L/s:</strong></p>
+                        <p>Para converter o volume diário em vazão, dividimos pelo número de segundos em um dia:<br>
+                        Vazão média = Volume diário ÷ 86.400 segundos/dia<br>
+                        Vazão média = 96.000 L/dia ÷ 86.400 s/dia = 1,11 L/s</p>
+                        
+                        <div class="highlight">
+                            <p><strong>Interpretação dos resultados:</strong> Este loteamento consome 120.000 litros de água por dia e gera 96.000 litros de esgoto, representando uma vazão média de esgoto de 1,11 L/s. A diferença de 24.000 litros (20%) corresponde à água que não retorna como esgoto, sendo utilizada para irrigação, lavagem de áreas externas e perdas por evaporação.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="back-to-index" onclick="showSection('indice')">🏠 Voltar ao Índice</button>
+        </div>
+
+        <!-- CAPÍTULO 2 -->
+        <div id="capitulo2" class="section">
+            <div class="chapter">
+                <h2>CAPÍTULO 2: CAPTAÇÃO DE ÁGUA</h2>
+                
+                <h3>2.1 Tipos de Captação</h3>
+                <p>A captação de água constitui uma das etapas mais críticas do sistema de abastecimento, pois determina a quantidade e qualidade da água bruta disponível para todas as etapas subsequentes do processo. A escolha do tipo de captação adequado depende de fatores como disponibilidade de mananciais na região, qualidade da água, aspectos econômicos, características geológicas locais e demanda a ser atendida.</p>
+
+                <h4>2.1.1 Captação Superficial</h4>
+                <p>A captação superficial é realizada em corpos d'água que se encontram na superfície terrestre, como rios, lagos, represas e açudes. Este tipo de captação é frequentemente escolhido quando há disponibilidade de grandes volumes de água e quando a qualidade da água bruta, embora requeira tratamento, é compatível com os processos convencionais de tratamento disponíveis.</p>
+
+                <div class="highlight">
+                    <p><strong>Vantagens da captação superficial:</strong></p>
+                    <ul>
+                        <li>Disponibilidade de grandes volumes de água</li>
+                        <li>Facilidade de acesso para manutenção</li>
+                        <li>Menor custo inicial de implantação</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <p><strong>Desvantagens da captação superficial:</strong></p>
+                    <ul>
+                        <li>Maior susceptibilidade à contaminação</li>
+                        <li>Maior variabilidade de qualidade</li>
+                        <li>Necessidade de tratamento mais complexo</li>
+                    </ul>
+                </div>
+
+                <h4>2.1.2 Captação Subterrânea</h4>
+                <p>A captação subterrânea é realizada através da extração de água de aquíferos por meio de poços tubulares profundos ou pelo aproveitamento de nascentes naturais. Este tipo de captação é frequentemente escolhido quando não há disponibilidade de águas superficiais em quantidade adequada, quando se busca água de melhor qualidade que requeira tratamento simplificado, ou quando se deseja maior segurança no abastecimento através da diversificação de fontes.</p>
+
+                <h3>2.3 Usos da Água em Loteamentos</h3>
+                <p>A água captada e tratada em um sistema de abastecimento destina-se a atender diversas necessidades da população e atividades desenvolvidas no loteamento, cada uma com características específicas de demanda, padrões de variação temporale requisitos de qualidade.</p>
+
+                <h4>2.3.1 Uso Residencial</h4>
+                <p>O uso residencial constitui geralmente a maior parcela da demanda total de água em loteamentos urbanos, abrangendo todas as atividades domésticas que requerem água potável. Este uso inclui higiene pessoal como banhos e escovação dentária, preparo de alimentos, limpeza doméstica e irrigação de jardins residenciais.</p>
+
+                <h4>2.3.2 Uso Comercial</h4>
+                <p>O uso comercial apresenta grande variabilidade dependendo do tipo de atividade desenvolvida, sendo necessário analisar cada categoria de estabelecimento para estimativa adequada da demanda. Restaurantes e lanchonetes representam grandes consumidores devido ao preparo de alimentos, limpeza de utensílios e necessidades dos clientes.</p>
+
+                <h4>2.3.3 Uso Industrial</h4>
+                <p>O uso industrial pode representar parcela muito significativa da demanda total quando há indústrias instaladas no loteamento, apresentando características específicas que dependem do tipo de processo produtivo desenvolvido.</p>
+
+                <h4>2.3.4 Uso Público</h4>
+                <p>O uso público abrange todas as necessidades de água para manutenção de espaços e serviços públicos dentro do loteamento, incluindo irrigação de parques e praças, limpeza de vias públicas e manutenção de equipamentos urbanos.</p>
+
+                <h4>2.3.5 Reserva de Incêndio</h4>
+                <p>A reserva de incêndio constitui uso específico que, embora não represente consumo contínuo significativo, requer provisão de vazões elevadas por períodos determinados durante eventos de combate a incêndios.</p>
+
+                <h3>2.4 Documentação Legal</h3>
+                <p>A implantação de sistemas de captação de água requer o cumprimento de diversos dispositivos legais relacionados ao uso de recursos hídricos e à proteção ambiental.</p>
+
+                <h4>2.4.1 Outorga de Direito de Uso</h4>
+                <p>A outorga de direito de uso de recursos hídricos constitui autorização legal obrigatória para captação de água em corpos hídricos superficiais ou subterrâneos, sendo emitida pelos órgãos gestores de recursos hídricos conforme a dominialidade do corpo d'água.</p>
+
+                <h4>2.4.2 Licença de Perfuração</h4>
+                <p>A licença de perfuração constitui autorização específica necessária para a perfuração de novos poços tubulares, sendo emitida pelos órgãos estaduais responsáveis pela gestão de águas subterrâneas.</p>
+
+                <div class="example">
+                    <h4>💡 Exemplo Resolvido 2.1</h4>
+                    <div class="example-problem">
+                        <p><strong>Contexto:</strong> Você está trabalhando no projeto de abastecimento de água para um novo loteamento residencial e precisa avaliar a viabilidade de utilizar um rio próximo como manancial de abastecimento.</p>
+                        
+                        <p><strong>Problema:</strong> Um loteamento residencial está sendo planejado para atender 1.500 habitantes com consumo per capita de 160 L/hab.dia. Existe um rio próximo com vazão mínima de referência (Q7,10) de 800 L/s, localizado a 2,5 km do loteamento. Para avaliar a viabilidade da captação superficial, determine:</p>
+                        
+                        <p>a) A vazão média diária necessária para o loteamento<br>
+                        b) O percentual da vazão mínima do rio que seria utilizado<br>
+                        c) Se a captação é viável considerando que a legislação local permite uso de até 20% da Q7,10</p>
+                    </div>
+                    
+                    <button class="show-solution-btn" onclick="toggleSolution('sol2_1')">🔍 Clique para ver a resposta</button>
+                    
+                    <div id="sol2_1" class="example-solution">
+                        <p><strong>Solução:</strong></p>
+                        <p>Para resolver este problema, precisamos aplicar os conceitos de demanda de água e disponibilidade hídrica, fundamentais para avaliação da viabilidade de captação superficial.</p>
+                        
+                        <p><strong>a) Vazão média diária necessária:</strong></p>
+                        <div class="formula">
+                            Vazão média = População × Consumo per capita ÷ 86.400 segundos/dia
+                        </div>
+                        <p>Substituindo os valores:<br>
+                        Vazão média = 1.500 habitantes × 160 L/hab.dia ÷ 86.400 s/dia<br>
+                        Vazão média = 240.000 L/dia ÷ 86.400 s/dia = 2,78 L/s</p>
+                        
+                        <p><strong>b) Percentual da vazão mínima do rio:</strong></p>
+                        <div class="formula">
+                            Percentual = (Vazão necessária ÷ Q7,10) × 100
+                        </div>
+                        <p>Percentual = (2,78 L/s ÷ 800 L/s) × 100 = 0,35%</p>
+                        
+                        <p><strong>c) Viabilidade da captação:</strong></p>
+                        <p>Comparando com o limite legal:</p>
+                        <ul>
+                            <li>Percentual de uso calculado: 0,35%</li>
+                            <li>Limite legal: 20% da Q7,10</li>
+                            <li>Como 0,35% < 20%, a captação é viável do ponto de vista de disponibilidade hídrica</li>
+                        </ul>
+                        
+                        <div class="highlight">
+                            <p><strong>Interpretação dos resultados:</strong> O loteamento necessitará de uma vazão média de 2,78 L/s, o que representa apenas 0,35% da vazão mínima do rio. Este percentual está muito abaixo do limite legal de 20%, indicando que há disponibilidade hídrica suficiente no manancial.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="back-to-index" onclick="showSection('indice')">🏠 Voltar ao Índice</button>
+        </div>
+
+        <!-- CAPÍTULO 3 -->
+        <div id="capitulo3" class="section">
+            <div class="chapter">
+                <h2>CAPÍTULO 3: CONSUMO DE ÁGUA E DIMENSIONAMENTO</h2>
+                
+                <h3>3.1 Conceitos Fundamentais</h3>
+                <p>O dimensionamento adequado de um sistema de abastecimento de água constitui uma das atividades mais importantes da engenharia sanitária, pois dele depende a capacidade do sistema de atender adequadamente às necessidades da população ao longo de todo o horizonte de projeto. Este dimensionamento baseia-se fundamentalmente na estimativa correta do consumo de água, que deve considerar não apenas as necessidades atuais da população, mas também as projeções de crescimento populacional, mudanças nos padrões de consumo e evolução das atividades econômicas na área atendida.</p>
+
+                <h3>3.2 Consumo Residencial</h3>
+                <p>O consumo residencial representa geralmente a parcela mais significativa da demanda total em loteamentos urbanos, sendo influenciado por diversos fatores que devem ser cuidadosamente analisados para obtenção de estimativas confiáveis.</p>
+
+                <h4>3.2.1 Consumo Per Capita (qpc)</h4>
+                <p>O consumo per capita representa a quantidade média de água consumida por habitante por dia, constituindo o parâmetro fundamental para estimativa da demanda residencial em projetos de abastecimento de água. Este parâmetro é expresso em litros por habitante por dia (L/hab.dia) e deve ser determinado considerando as características específicas da população atendida e as condições locais que influenciam o consumo de água.</p>
+
+                <div class="highlight">
+                    <p><strong>Determinação do Consumo Per Capita:</strong></p>
+                    <p>O consumo per capita pode ser determinado através de diferentes metodologias:</p>
+                    <div class="formula">
+                        qpc = Consumo total registrado (L/dia) ÷ População atendida (hab)
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Categoria da Cidade</th>
+                            <th scope="col">População (habitantes)</th>
+                            <th scope="col">Consumo Per Capita (L/hab.dia)</th>
+                            <th scope="col">Características</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Pequenas localidades</td>
+                            <td>< 5.000</td>
+                            <td>100 - 150</td>
+                            <td>Economia rural, menor densidade urbana</td>
+                        </tr>
+                        <tr>
+                            <td>Cidades pequenas</td>
+                            <td>5.000 - 50.000</td>
+                            <td>150 - 200</td>
+                            <td>Centros urbanos pequenos, economia mista</td>
+                        </tr>
+                        <tr>
+                            <td>Cidades médias</td>
+                            <td>50.000 - 500.000</td>
+                            <td>200 - 250</td>
+                            <td>Centros regionais, maior diversidade econômica</td>
+                        </tr>
+                        <tr>
+                            <td>Grandes cidades</td>
+                            <td>> 500.000</td>
+                            <td>250 - 300</td>
+                            <td>Grandes centros urbanos, alta densidade</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="highlight">
+                    <p><strong>Inclusão de Perdas e Desperdícios:</strong></p>
+                    <p>É fundamental compreender que o consumo per capita utilizado para dimensionamento de sistemas de abastecimento deve incluir não apenas o consumo efetivo dos usuários, mas também as perdas que ocorrem no sistema de distribuição e os desperdícios nos pontos de consumo.</p>
+                    <div class="formula">
+                        qpc_total = qpc_efetivo ÷ (1 - Índice de perdas)
+                    </div>
+                </div>
+
+                <h4>3.2.2 Cálculo do Consumo Residencial</h4>
+                <p>O consumo residencial total é calculado multiplicando a população atendida pelo consumo per capita determinado:</p>
+                <div class="formula">
+                    Q_residencial = P × qpc_total
+                </div>
+
+                <h3>3.4 Consumo de Incêndio</h3>
+                <p>O consumo para combate a incêndios constitui uma demanda especial que, embora não represente consumo contínuo significativo, requer provisão de vazões elevadas por períodos determinados e influencia significativamente o dimensionamento da rede de distribuição e dos reservatórios.</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Tipo de Ocupação</th>
+                            <th scope="col">Distância Máxima entre Hidrantes</th>
+                            <th scope="col">Características da Área</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Residencial unifamiliar</td>
+                            <td>800 metros</td>
+                            <td>Áreas horizontalizadas, baixo risco</td>
+                        </tr>
+                        <tr>
+                            <td>Comercial/Patrimônio público</td>
+                            <td>800 metros</td>
+                            <td>Áreas horizontalizadas, risco moderado</td>
+                        </tr>
+                        <tr>
+                            <td>Ocupações especiais</td>
+                            <td>300 metros</td>
+                            <td>Hospitais, escolas, shopping centers, museus</td>
+                        </tr>
+                        <tr>
+                            <td>Setor industrial</td>
+                            <td>Conforme análise específica</td>
+                            <td>Definido caso a caso conforme risco</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Categoria</th>
+                            <th scope="col">Vazão Mínima (L/s)</th>
+                            <th scope="col">Diâmetro Mínimo da Rede (mm)</th>
+                            <th scope="col">Pressão Dinâmica Mínima (kPa)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>A</td>
+                            <td>> 33</td>
+                            <td>≥ 300</td>
+                            <td>≥ 100</td>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>16 a 33</td>
+                            <td>> 150</td>
+                            <td>≥ 100</td>
+                        </tr>
+                        <tr>
+                            <td>C</td>
+                            <td>6 a 16</td>
+                            <td>≤ 150</td>
+                            <td>≥ 200</td>
+                        </tr>
+                        <tr>
+                            <td>D</td>
+                            <td>< 6</td>
+                            <td>≤ 100</td>
+                            <td>≥ 300</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="example">
+                    <h4>💡 Exemplo Resolvido 3.1</h4>
+                    <div class="example-problem">
+                        <p><strong>Contexto:</strong> Você está desenvolvendo o projeto de abastecimento de água para um novo loteamento residencial de classe média e precisa calcular a demanda total de água considerando todos os tipos de uso.</p>
+                        
+                        <p><strong>Problema:</strong> Calcule a demanda total de água para um loteamento com as seguintes características:</p>
+                        <ul>
+                            <li>População: 2.400 habitantes</li>
+                            <li>Consumo per capita efetivo: 160 L/hab.dia</li>
+                            <li>Perdas no sistema: 20%</li>
+                            <li>Estabelecimentos comerciais: 40 unidades com consumo médio de 300 L/dia cada</li>
+                            <li>1 escola com 800 alunos (consumo: 50 L/aluno.dia)</li>
+                            <li>1 posto de saúde (consumo estimado: 1.000 L/dia)</li>
+                            <li>Consumo público: 10% do consumo residencial total</li>
+                        </ul>
+                        <p>Determinar a demanda total em L/dia e L/s</p>
+                    </div>
+                    
+                    <button class="show-solution-btn" onclick="toggleSolution('sol3_1')">🔍 Clique para ver a resposta</button>
+                    
+                    <div id="sol3_1" class="example-solution">
+                        <p><strong>Solução:</strong></p>
+                        <p>Para resolver este problema, vamos calcular cada componente da demanda separadamente e depois somar para obter a demanda total.</p>
+                        
+                        <p><strong>1. Consumo Residencial:</strong></p>
+                        <p>Primeiro, calculamos o consumo per capita incluindo perdas:</p>
+                        <div class="formula">
+                            qpc_total = qpc_efetivo ÷ (1 - Índice de perdas)<br>
+                            qpc_total = 160 ÷ (1 - 0,20) = 160 ÷ 0,80 = 200 L/hab.dia
+                        </div>
+                        
+                        <p>Consumo residencial total:</p>
+                        <div class="formula">
+                            Q_residencial = População × qpc_total<br>
+                            Q_residencial = 2.400 hab × 200 L/hab.dia = 480.000 L/dia
+                        </div>
+                        
+                        <p><strong>2. Consumo Comercial:</strong></p>
+                        <p>Q_comercial = 40 estabelecimentos × 300 L/dia = 12.000 L/dia</p>
+                        
+                        <p><strong>3. Consumo da Escola:</strong></p>
+                        <p>Q_escola = 800 alunos × 50 L/aluno.dia = 40.000 L/dia</p>
+                        
+                        <p><strong>4. Consumo do Posto de Saúde:</strong></p>
+                        <p>Q_posto = 1.000 L/dia</p>
+                        
+                        <p><strong>5. Consumo Público:</strong></p>
+                        <p>Q_público = 10% × Q_residencial = 0,10 × 480.000 = 48.000 L/dia</p>
+                        
+                        <p><strong>6. Demanda Total:</strong></p>
+                        <p>Q_total = Q_residencial + Q_comercial + Q_escola + Q_posto + Q_público<br>
+                        Q_total = 480.000 + 12.000 + 40.000 + 1.000 + 48.000 = 581.000 L/dia</p>
+                        
+                        <p><strong>7. Conversão para L/s:</strong></p>
+                        <p>Q_total = 581.000 L/dia ÷ 86.400 s/dia = 6,72 L/s</p>
+                        
+                        <div class="highlight">
+                            <p><strong>Interpretação dos resultados:</strong> O loteamento apresentará uma demanda total de 581.000 L/dia (6,72 L/s), sendo o consumo residencial responsável por 82,6% da demanda total. É importante observar que o consumo per capita para dimensionamento (200 L/hab.dia) é superior ao consumo efetivo (160 L/hab.dia) devido à inclusão das perdas no sistema.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="back-to-index" onclick="showSection('indice')">🏠 Voltar ao Índice</button>
+        </div>
+
+        <!-- CAPÍTULO 4 -->
+        <div id="capitulo4" class="section">
+            <div class="chapter">
+                <h2>CAPÍTULO 4: FATORES QUE INFLUENCIAM O CONSUMO</h2>
+                
+                <h3>4.1 Introdução</h3>
+                <p>O consumo de água apresenta variações significativas que são influenciadas por uma complexa interação de fatores ambientais, socioeconômicos, técnicos e urbanos. A compreensão detalhada destes fatores é fundamental para que engenheiros possam realizar estimativas mais precisas da demanda de água, planejar adequadamente os sistemas de abastecimento e implementar estratégias eficazes de gestão da demanda hídrica.</p>
+
+                <h3>4.2 Fatores Climáticos</h3>
+                <p>Os fatores climáticos exercem influência direta e significativa sobre o consumo de água, afetando tanto as necessidades fisiológicas da população quanto os usos externos como irrigação de jardins e limpeza.</p>
+
+                <h4>4.2.1 Temperatura</h4>
+                <p>A temperatura ambiente é um dos fatores climáticos que mais influencia o consumo de água, estabelecendo uma relação diretamente proporcional onde o aumento da temperatura resulta em aumento do consumo. Em períodos de altas temperaturas, observa-se aumento significativo na frequência e duração dos banhos, maior consumo de água para hidratação, e aumento dramático da irrigação de jardins e áreas verdes.</p>
+
+                <h4>4.2.2 Umidade Relativa</h4>
+                <p>A umidade relativa do ar estabelece relação inversamente proporcional com o consumo de água, onde baixa umidade resulta em aumento do consumo e alta umidade em redução. Em condições de baixa umidade relativa, observa-se aumento do consumo de água para hidratação e maior necessidade de irrigação.</p>
+
+                <h4>4.2.3 Precipitação</h4>
+                <p>A precipitação pluviométrica influencia significativamente o consumo de água, principalmente através da redução da necessidade de irrigação durante períodos chuvosos e do aumento desta necessidade durante períodos secos.</p>
+
+                <h3>4.3 Fatores Socioeconômicos</h3>
+                <p>Os fatores socioeconômicos exercem influência profunda sobre os padrões de consumo de água, refletindo diferenças culturais, educacionais e de poder aquisitivo que se traduzem em diferentes hábitos de uso da água.</p>
+
+                <h4>4.3.1 Renda Familiar</h4>
+                <p>A renda familiar estabelece forte correlação positiva com o consumo de água, onde famílias de maior renda tendem a apresentar consumo per capita significativamente superior ao de famílias de menor renda. Famílias de maior renda tendem a residir em habitações maiores, com maior número de pontos de consumo de água, incluindo múltiplos banheiros, piscinas e sistemas de irrigação automatizados.</p>
+
+                <h4>4.3.2 Hábitos de Higiene</h4>
+                <p>Os hábitos de higiene da população representam fator cultural importante que influencia significativamente o consumo doméstico de água. A frequência de banhos varia significativamente entre populações, sendo influenciada pelo clima local, hábitos culturais e padrão socioeconômico.</p>
+
+                <h4>4.3.3 Nível de Educação</h4>
+                <p>O nível de educação da população influencia o consumo de água através de diferentes mecanismos, podendo resultar tanto em aumento quanto em redução do consumo dependendo do contexto específico. Populações com maior nível educacional tendem a ter maior consciência sobre questões ambientais e conservação de recursos naturais.</p>
+
+                <h3>4.4 Fatores Técnicos</h3>
+                <p>Os fatores técnicos relacionados à infraestrutura e operação do sistema de abastecimento exercem influência direta sobre o consumo observado, podendo representar diferenças de 30% a 50% no consumo total dependendo das condições técnicas do sistema.</p>
+
+                <h4>4.4.1 Existência de Medição (Micromedição)</h4>
+                <p>A existência de micromedição individual através da instalação de hidrômetros representa um dos fatores técnicos de maior impacto sobre o consumo de água, resultando consistentemente em redução significativa do consumo quando comparado a sistemas sem medição individual. A instalação de micromedição resulta em redução típica de 20% a 30% no consumo.</p>
+
+                <h4>4.4.2 Pressão na Rede</h4>
+                <p>A pressão na rede de distribuição influencia significativamente o consumo observado através de múltiplos mecanismos que afetam tanto o comportamento dos usuários quanto as perdas físicas do sistema. Pressões baixas, inferiores a 10 mCA, resultam em redução forçada do consumo, enquanto pressões excessivas, superiores a 50 mCA, resultam em aumento do consumo devido ao aumento das perdas por vazamentos.</p>
+
+                <h4>4.4.3 Qualidade da Água</h4>
+                <p>A qualidade da água fornecida pelo sistema público influencia o consumo através da aceitação ou rejeição pelos usuários. Água de boa qualidade resulta em maior aceitação e consumo normal, enquanto água de qualidade inadequada pode levar os usuários a buscar fontes alternativas.</p>
+
+                <div class="example">
+                    <h4>💡 Exemplo Resolvido 4.1</h4>
+                    <div class="example-problem">
+                        <p><strong>Contexto:</strong> Você está analisando o impacto da instalação de micromedição em um loteamento existente para elaborar um relatório sobre os benefícios econômicos e ambientais desta medida.</p>
+                        
+                        <p><strong>Problema:</strong> Um loteamento residencial com 1.000 habitantes atualmente não possui micromedição e apresenta consumo per capita de 220 L/hab.dia. Estudos indicam que a instalação de hidrômetros em todas as residências resultará em redução média de 25% no consumo. Considerando que o sistema opera 365 dias por ano, calcule:</p>
+                        
+                        <p>a) O consumo atual anual do loteamento<br>
+                        b) O consumo anual após instalação da micromedição<br>
+                        c) A economia anual de água em metros cúbicos<br>
+                        d) O percentual de redução no consumo</p>
+                    </div>
+                    
+                    <button class="show-solution-btn" onclick="toggleSolution('sol4_1')">🔍 Clique para ver a resposta</button>
+                    
+                    <div id="sol4_1" class="example-solution">
+                        <p><strong>Solução:</strong></p>
+                        <p>Para resolver este problema, vamos analisar o impacto da micromedição sobre o consumo, aplicando os conceitos de fatores técnicos que influenciam o consumo de água.</p>
+                        
+                        <p><strong>a) Consumo atual anual:</strong></p>
+                        <p>Consumo diário atual = População × Consumo per capita atual<br>
+                        Consumo diário atual = 1.000 hab × 220 L/hab.dia = 220.000 L/dia</p>
+                        
+                        <p>Consumo anual atual = Consumo diário × 365 dias<br>
+                        Consumo anual atual = 220.000 L/dia × 365 dias = 80.300.000 L/ano<br>
+                        Consumo anual atual = 80.300 m³/ano</p>
+                        
+                        <p><strong>b) Consumo anual após micromedição:</strong></p>
+                        <p>Redução esperada = 25% = 0,25<br>
+                        Novo consumo per capita = 220 × (1 - 0,25) = 220 × 0,75 = 165 L/hab.dia</p>
+                        
+                        <p>Consumo diário após micromedição = 1.000 hab × 165 L/hab.dia = 165.000 L/dia<br>
+                        Consumo anual após micromedição = 165.000 L/dia × 365 dias = 60.225.000 L/ano<br>
+                        Consumo anual após micromedição = 60.225 m³/ano</p>
+                        
+                        <p><strong>c) Economia anual de água:</strong></p>
+                        <p>Economia anual = Consumo atual - Consumo após micromedição<br>
+                        Economia anual = 80.300 - 60.225 = 20.075 m³/ano</p>
+                        
+                        <p><strong>d) Percentual de redução:</strong></p>
+                        <p>Percentual de redução = (Economia anual ÷ Consumo atual) × 100<br>
+                        Percentual de redução = (20.075 ÷ 80.300) × 100 = 25%</p>
+                        
+                        <div class="highlight">
+                            <p><strong>Interpretação dos resultados:</strong> A instalação de micromedição resultará em economia de 20.075 m³ de água por ano, representando redução de 25% no consumo total. Esta economia é significativa tanto do ponto de vista ambiental quanto econômico, demonstrando a importância da micromedição como ferramenta de gestão da demanda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="back-to-index" onclick="showSection('indice')">🏠 Voltar ao Índice</button>
+        </div>
+
+        <!-- CAPÍTULO 5 -->
+        <div id="capitulo5" class="section">
+            <div class="chapter">
+                <h2>CAPÍTULO 5: VARIAÇÕES DE CONSUMO (K1, K2 E K3)</h2>
+                
+                <h3>5.1 Introdução</h3>
+                <p>O consumo de água em sistemas de abastecimento não permanece constante ao longo do tempo, apresentando variações sistemáticas que seguem padrões previsíveis relacionados aos hábitos da população, fatores climáticos e atividades socioeconômicas. Estas variações ocorrem em diferentes escalas temporais, desde variações horárias dentro de um mesmo dia até variações sazonais ao longo do ano, e devem ser adequadamente consideradas no dimensionamento de todos os componentes do sistema de abastecimento.</p>
+
+                <h3>5.2 Coeficientes de Variação</h3>
+                <p>Os coeficientes de variação são parâmetros adimensionais que quantificam as flutuações do consumo em relação aos valores médios, permitindo que estas variações sejam incorporadas de forma sistemática no dimensionamento dos componentes do sistema de abastecimento.</p>
+
+                <h4>5.2.1 Coeficiente de Variação Máxima Diária (K1)</h4>
+                <p>O coeficiente de variação máxima diária, designado como K1, representa a relação entre a vazão máxima observada em um dia e a vazão média anual do sistema. Este coeficiente quantifica as variações sazonais do consumo, capturando os efeitos de fatores como mudanças climáticas ao longo do ano, períodos de férias escolares, eventos especiais e outras variações de médio prazo que afetam o consumo.</p>
+
+                <div class="formula">
+                    K1 = Q_máx_dia ÷ Q_méd_anual
+                </div>
+
+                <p>O K1 é utilizado principalmente para dimensionamento de captação, adutoras de água bruta e estações de tratamento de água. Quando não há dados históricos disponíveis, a norma brasileira recomenda adotar <strong>K1 = 1,2</strong> como valor de referência.</p>
+
+                <h4>5.2.2 Coeficiente de Variação Máxima Horária (K2)</h4>
+                <p>O coeficiente de variação máxima horária, designado como K2, representa a relação entre a vazão máxima observada em uma hora e a vazão média diária. Este coeficiente quantifica as variações horárias do consumo dentro de um dia típico, refletindo os hábitos cotidianos da população e os padrões de atividade ao longo do dia.</p>
+
+                <div class="formula">
+                    K2 = Q_máx_hora ÷ Q_méd_dia
+                </div>
+
+                <p>O K2 é utilizado principalmente para dimensionamento de reservatórios e redes de distribuição. Na ausência de dados históricos, a norma brasileira recomenda adotar <strong>K2 = 1,5</strong> como valor de referência.</p>
+
+                <h4>5.2.3 Coeficiente de Variação Mínima (K3)</h4>
+                <p>O coeficiente de variação mínima, designado como K3, representa a relação entre a vazão mínima observada (geralmente durante a madrugada) e a vazão média diária. Este coeficiente é importante para verificação da pressão máxima noturna na rede e para análise de vazamentos no sistema.</p>
+
+                <div class="formula">
+                    K3 = Q_mín_hora ÷ Q_méd_dia
+                </div>
+
+                <p>Na ausência de dados históricos, recomenda-se adotar <strong>K3 = 0,5</strong> como valor de referência.</p>
+
+                <h3>5.4 Curvas de Consumo</h3>
+                <p>As curvas de consumo representam graficamente as variações horárias da demanda ao longo de um dia típico, constituindo ferramenta fundamental para compreensão dos padrões de consumo e para dimensionamento adequado dos componentes do sistema.</p>
+
+                <h4>5.4.1 Curva Típica de Consumo Horário</h4>
+                <p>Uma curva típica de consumo horário em área predominantemente residencial apresenta características bem definidas:</p>
+                <ul>
+                    <li><strong>06:00-08:00</strong>: Primeiro pico de consumo (banhos matinais)</li>
+                    <li><strong>11:00-13:00</strong>: Consumo moderado (preparo do almoço)</li>
+                    <li><strong>18:00-20:00</strong>: Segundo pico principal (banhos vespertinos)</li>
+                    <li><strong>22:00-06:00</strong>: Consumo mínimo (período noturno)</li>
+                </ul>
+
+                <div class="example">
+                    <h4>💡 Exemplo Resolvido 5.1</h4>
+                    <div class="example-problem">
+                        <p><strong>Contexto:</strong> Você está dimensionando os componentes de um sistema de abastecimento de água e precisa determinar as vazões de projeto para cada componente com base nos coeficientes de variação.</p>
+                        
+                        <p><strong>Problema:</strong> Um sistema de abastecimento atende uma população que consome em média 12 L/s ao longo do ano. Com base em estudos locais, foram determinados os seguintes coeficientes de variação: K1 = 1,25 (variação diária máxima), K2 = 1,6 (variação horária máxima), K3 = 0,4 (variação mínima). Determine as vazões de dimensionamento para:</p>
+                        
+                        <p>a) Sistema de captação<br>
+                        b) Estação de tratamento de água (ETA)<br>
+                        c) Rede de distribuição no dia de maior consumo<br>
+                        d) Situação crítica (vazão máxima horária no dia de maior consumo)<br>
+                        e) Vazão mínima noturna (para verificação de pressões máximas)</p>
+                    </div>
+                    
+                    <button class="show-solution-btn" onclick="toggleSolution('sol5_1')">🔍 Clique para ver a resposta</button>
+                    
+                    <div id="sol5_1" class="example-solution">
+                        <p><strong>Solução:</strong></p>
+                        <p>Para resolver este problema, vamos aplicar os coeficientes de variação conforme suas definições e aplicações específicas no dimensionamento de cada componente do sistema.</p>
+                        
+                        <p><strong>a) Sistema de captação:</strong></p>
+                        <p>A captação deve ser dimensionada para atender ao dia de maior consumo anual.</p>
+                        <div class="formula">
+                            Q_captação = K1 × Q_méd_anual<br>
+                            Q_captação = 1,25 × 12 = 15,0 L/s
+                        </div>
+                        
+                        <p><strong>b) Estação de tratamento de água (ETA):</strong></p>
+                        <p>A ETA deve ser dimensionada para a mesma vazão da captação.</p>
+                        <div class="formula">
+                            Q_ETA = K1 × Q_méd_anual<br>
+                            Q_ETA = 1,25 × 12 = 15,0 L/s
+                        </div>
+                        
+                        <p><strong>c) Rede de distribuição no dia de maior consumo:</strong></p>
+                        <p>A rede deve atender ao pico horário no dia de maior consumo.</p>
+                        <p>Primeiro, calculamos a vazão média no dia de maior consumo:<br>
+                        Q_méd_dia_máx = K1 × Q_méd_anual = 1,25 × 12 = 15,0 L/s</p>
+                        
+                        <p>Em seguida, aplicamos o coeficiente K2:</p>
+                        <div class="formula">
+                            Q_rede = K2 × Q_méd_dia_máx<br>
+                            Q_rede = 1,6 × 15,0 = 24,0 L/s
+                        </div>
+                        
+                        <p><strong>d) Situação crítica:</strong></p>
+                        <p>Esta é a mesma vazão calculada no item anterior: <strong>Q_crítica = 24,0 L/s</strong></p>
+                        
+                        <p>Alternativamente: Q_crítica = K1 × K2 × Q_méd_anual = 1,25 × 1,6 × 12 = 24,0 L/s</p>
+                        
+                        <p><strong>e) Vazão mínima noturna:</strong></p>
+                        <div class="formula">
+                            Q_mín = K3 × Q_méd_dia<br>
+                            Q_mín = 0,4 × 12 = 4,8 L/s
+                        </div>
+                        
+                        <div class="highlight">
+                            <p><strong>Interpretação dos resultados:</strong> O sistema apresenta grande variação entre a vazão mínima noturna (4,8 L/s) e a vazão máxima horária (24,0 L/s), representando uma relação de 5:1. Esta variação demonstra a importância dos reservatórios para regularizar estas flutuações. A captação e ETA devem produzir 15,0 L/s continuamente, enquanto a rede deve ser capaz de fornecer até 24,0 L/s durante os picos de demanda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="back-to-index" onclick="showSection('indice')">🏠 Voltar ao Índice</button>
+        </div>
+
+        <!-- CAPÍTULO 6 -->
+        <div id="capitulo6" class="section">
+            <div class="chapter">
+                <h2>CAPÍTULO 6: ADUTORAS</h2>
+                
+                <h3>6.1 Conceitos Fundamentais</h3>
+                <p>As adutoras constituem elementos fundamentais dos sistemas de abastecimento de água, sendo responsáveis pelo transporte da água entre as diferentes unidades do sistema, desde a captação até os pontos de distribuição final. Estas tubulações de grande importância estratégica devem ser projetadas para garantir o transporte adequado das vazões de projeto, mantendo a qualidade da água durante o percurso e operando com eficiência energética e econômica ao longo de toda sua vida útil.</p>
+
+                <h3>6.2 Classificação das Adutoras</h3>
+                <p>As adutoras podem ser classificadas segundo diferentes critérios que influenciam suas características de projeto, construção e operação.</p>
+
+                <h4>6.2.1 Por Energia Utilizada</h4>
+                <p><strong>Adutoras por Gravidade:</strong> Utilizam exclusivamente a energia potencial disponível através do desnível topográfico entre os pontos de origem e destino, não requerendo energia externa para o transporte da água. Representam a solução mais econômica do ponto de vista operacional.</p>
+
+                <p><strong>Adutoras por Recalque:</strong> Utilizam conjuntos de bombas e motores para fornecer a energia necessária ao transporte da água, sendo necessárias quando não há desnível topográfico suficiente ou quando se deseja otimizar o traçado da adutora.</p>
+
+                <h4>6.2.2 Por Tipo de Escoamento</h4>
+                <p><strong>Conduto Livre:</strong> Apresentam escoamento com superfície livre, onde a água não preenche completamente a seção da tubulação ou canal, mantendo contato direto com a atmosfera.</p>
+
+                <p><strong>Conduto Forçado:</strong> Apresentam escoamento sob pressão, com a água preenchendo completamente a seção da tubulação e sem contato direto com a atmosfera. Este tipo é predominante em sistemas urbanos devido às vantagens sanitárias.</p>
+
+                <h3>6.3 Materiais para Adutoras</h3>
+                <p>A seleção do material adequado para adutoras constitui decisão fundamental que influencia significativamente os custos de implantação, operação e manutenção do sistema.</p>
+
+                <h4>6.3.1 Ferro Fundido Dúctil</h4>
+                <p>O ferro fundido dúctil representa material de excelente qualidade para adutoras, combinando alta resistência mecânica com ductilidade adequada. É especialmente adequado para grandes diâmetros (superiores a 300 mm), altas pressões de serviço e terrenos rochosos.</p>
+
+                <h4>6.3.2 PVC (Cloreto de Polivinila)</h4>
+                <p>O PVC representa material amplamente utilizado em adutoras de pequeno e médio porte, oferecendo excelente relação custo-benefício. Apresenta superfície interna extremamente lisa e é adequado para diâmetros de até 500 mm.</p>
+
+                <h4>6.3.3 PEAD (Polietileno de Alta Densidade)</h4>
+                <p>O PEAD representa material moderno com características específicas, particularmente adequado para terrenos instáveis, instalações por métodos não destrutivos e travessias subaquáticas devido à sua excelente flexibilidade.</p>
+
+                <h3>6.4 Dimensionamento Hidráulico</h3>
+                <p>O dimensionamento hidráulico de adutoras constitui processo técnico fundamental que determina o diâmetro adequado da tubulação para transportar a vazão de projeto com eficiência energética e econômica.</p>
+
+                <h4>6.4.2 Velocidades Recomendadas</h4>
+                <p><strong>Velocidade mínima:</strong> A norma brasileira NBR 12218:2017 recomenda evitar velocidades inferiores a 0,40 m/s para evitar sedimentação de partículas.</p>
+
+                <p><strong>Velocidade máxima:</strong> As velocidades máximas devem corresponder a uma perda de carga de até 10 m/km para evitar perdas excessivas e erosão da tubulação.</p>
+
+                <p><strong>Velocidades econômicas:</strong> Situam-se tipicamente entre 0,8 e 2,0 m/s, representando equilíbrio entre custos da tubulação e custos de bombeamento.</p>
+
+                <h4>6.4.3 Fórmulas de Cálculo</h4>
+                <p><strong>Equação da Continuidade:</strong></p>
+                <div class="formula">
+                    Q = A × V = (π × D²/4) × V
+                </div>
+
+                <p><strong>Fórmula de Hazen-Williams:</strong></p>
+                <div class="formula">
+                    hf = (10,674 × Q^1,852 × L) / (C^1,852 × D^4,871)
+                </div>
+
+                <p>Onde:</p>
+                <ul>
+                    <li>hf = perda de carga distribuída (m)</li>
+                    <li>Q = vazão (m³/s)</li>
+                    <li>L = comprimento da tubulação (m)</li>
+                    <li>C = coeficiente de rugosidade de Hazen-Williams</li>
+                    <li>D = diâmetro interno da tubulação (m)</li>
+                </ul>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Material da Tubulação</th>
+                            <th scope="col">Condição</th>
+                            <th scope="col">Coeficiente C</th>
+                            <th scope="col">Observações</th>
+                        </tr></thead>
+                    <tbody>
+                        <tr>
+                            <td>Cloreto de Polivinila (PVC)</td>
+                            <td>Novo</td>
+                            <td>140</td>
+                            <td>Mantém-se ao longo da vida útil</td>
+                        </tr>
+                        <tr>
+                            <td>Polietileno de Alta Densidade (PEAD)</td>
+                            <td>Novo</td>
+                            <td>140</td>
+                            <td>Mantém-se ao longo da vida útil</td>
+                        </tr>
+                        <tr>
+                            <td>Ferro Fundido Dúctil</td>
+                            <td>Novo com revestimento</td>
+                            <td>130</td>
+                            <td>Com revestimento interno adequado</td>
+                        </tr>
+                        <tr>
+                            <td>Ferro Fundido Dúctil</td>
+                            <td>Usado (10-20 anos)</td>
+                            <td>110</td>
+                            <td>Deterioração gradual do revestimento</td>
+                        </tr>
+                        <tr>
+                            <td>Ferro Fundido Dúctil</td>
+                            <td>Usado (>20 anos)</td>
+                            <td>100</td>
+                            <td>Revestimento deteriorado</td>
+                        </tr>
+                        <tr>
+                            <td>Aço</td>
+                            <td>Novo com revestimento</td>
+                            <td>120</td>
+                            <td>Com revestimento interno adequado</td>
+                        </tr>
+                        <tr>
+                            <td>Aço</td>
+                            <td>Usado</td>
+                            <td>90-100</td>
+                            <td>Conforme estado de conservação</td>
+                        </tr>
+                        <tr>
+                            <td>Concreto</td>
+                            <td>Novo</td>
+                            <td>120</td>
+                            <td>Superfície lisa</td>
+                        </tr>
+                        <tr>
+                            <td>Concreto</td>
+                            <td>Usado</td>
+                            <td>100-110</td>
+                            <td>Conforme rugosidade desenvolvida</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="example">
+                    <h4>💡 Exemplo Resolvido 6.1</h4>
+                    <div class="example-problem">
+                        <p><strong>Contexto:</strong> Você está projetando uma adutora de água tratada para transportar água de uma estação de tratamento até um reservatório elevado, e precisa determinar o diâmetro adequado da tubulação considerando as condições topográficas disponíveis.</p>
+                        
+                        <p><strong>Problema:</strong> Dimensionar uma adutora de água tratada em PVC para transportar uma vazão de 80 L/s por uma distância de 2.800 metros. O desnível topográfico disponível entre a saída da estação de tratamento e a entrada do reservatório é de 18 metros. Determine:</p>
+                        
+                        <p>a) O diâmetro mínimo necessário da tubulação<br>
+                        b) A velocidade de escoamento resultante<br>
+                        c) A perda de carga total na adutora<br>
+                        d) Se o desnível disponível é suficiente</p>
+                    </div>
+                    
+                    <button class="show-solution-btn" onclick="toggleSolution('sol6_1')">🔍 Clique para ver a resposta</button>
+                    
+                    <div id="sol6_1" class="example-solution">
+                        <p><strong>Solução:</strong></p>
+                        <p>Para resolver este problema, vamos aplicar a fórmula de Hazen-Williams e verificar se as condições de velocidade estão adequadas.</p>
+                        
+                        <p><strong>Dados do problema:</strong></p>
+                        <ul>
+                            <li>Vazão: Q = 80 L/s = 0,080 m³/s</li>
+                            <li>Comprimento: L = 2.800 m</li>
+                            <li>Desnível disponível: H = 18 m</li>
+                            <li>Material: PVC (C = 140)</li>
+                            <li>Perda de carga unitária disponível: J = H/L = 18/2.800 = 0,00643 m/m</li>
+                        </ul>
+                        
+                        <p><strong>a) Cálculo do diâmetro mínimo:</strong></p>
+                        <p>Utilizando a fórmula de Hazen-Williams:</p>
+                        <div class="formula">
+                            hf = (10,674 × Q^1,852 × L) / (C^1,852 × D^4,871)
+                        </div>
+                        
+                        <p>Rearranjando para calcular D:</p>
+                        <div class="formula">
+                            D^4,871 = (10,674 × Q^1,852 × L) / (C^1,852 × hf)
+                        </div>
+                        
+                        <p>Substituindo os valores:</p>
+                        <p>D^4,871 = (10,674 × (0,080)^1,852 × 2.800) / (140^1,852 × 18)<br>
+                        D^4,871 = (10,674 × 0,00347 × 2.800) / (3.707,8 × 18)<br>
+                        D^4,871 = 103,8 / 66.740,4 = 0,001555<br>
+                        D = 0,347 m = 347 mm</p>
+                        
+                        <p>Como não existe diâmetro comercial de 347 mm, adotamos o diâmetro comercial imediatamente superior: <strong>DN 350 mm</strong>.</p>
+                        
+                        <p><strong>b) Velocidade de escoamento resultante:</strong></p>
+                        <p>Com D = 0,350 m:</p>
+                        <div class="formula">
+                            A = π × D²/4 = π × (0,350)²/4 = 0,0962 m²<br>
+                            V = Q/A = 0,080/0,0962 = 0,83 m/s
+                        </div>
+                        
+                        <p><strong>c) Perda de carga total na adutora:</strong></p>
+                        <p>Recalculando com D = 0,350 m:</p>
+                        <div class="formula">
+                            hf = (10,674 × (0,080)^1,852 × 2.800) / (140^1,852 × (0,350)^4,871)<br>
+                            hf = (10,674 × 0,00347 × 2.800) / (3.707,8 × 0,001853)<br>
+                            hf = 103,8 / 6,87 = 15,1 m
+                        </div>
+                        
+                        <p><strong>d) Verificação do desnível disponível:</strong></p>
+                        <ul>
+                            <li>Desnível disponível: 18,0 m</li>
+                            <li>Perda de carga calculada: 15,1 m</li>
+                            <li>Margem de segurança: 18,0 - 15,1 = 2,9 m</li>
+                        </ul>
+                        
+                        <p><strong>Verificações adicionais:</strong></p>
+                        <ul>
+                            <li>Velocidade mínima: 0,83 m/s > 0,40 m/s ✓ (adequada)</li>
+                            <li>Perda de carga unitária: 15,1/2,8 = 5,4 m/km < 10 m/km ✓ (adequada)</li>
+                        </ul>
+                        
+                        <div class="highlight">
+                            <p><strong>Interpretação dos resultados:</strong> A adutora deve ser executada com tubulação de PVC DN 350 mm. A velocidade de escoamento de 0,83 m/s está adequada, respeitando os limites mínimos e máximos estabelecidos em norma. A perda de carga de 15,1 m está dentro do desnível disponível de 18 m, proporcionando margem de segurança de 2,9 m para compensar perdas localizadas e eventuais imprecisões de cálculo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example">
+                    <h4>💡 Exemplo Resolvido 6.2</h4>
+                    <div class="example-problem">
+                        <p><strong>Contexto:</strong> Você precisa analisar o desempenho de uma adutora existente e verificar se ela atende adequadamente às condições de projeto, calculando as características hidráulicas atuais.</p>
+                        
+                        <p><strong>Problema:</strong> Uma adutora existente de ferro fundido dúctil com 10 anos de uso possui diâmetro nominal de 400 mm e transporta 120 L/s por uma extensão de 3.200 metros. Considerando que o revestimento interno apresenta alguma deterioração, calcule:</p>
+                        
+                        <p>a) A velocidade de escoamento atual<br>
+                        b) A perda de carga total na adutora<br>
+                        c) A perda de carga unitária<br>
+                        d) Se as condições hidráulicas estão adequadas</p>
+                    </div>
+                    
+                    <button class="show-solution-btn" onclick="toggleSolution('sol6_2')">🔍 Clique para ver a resposta</button>
+                    
+                    <div id="sol6_2" class="example-solution">
+                        <p><strong>Solução:</strong></p>
+                        <p>Para resolver este problema, vamos considerar o coeficiente de rugosidade adequado para ferro fundido dúctil com 10 anos de uso.</p>
+                        
+                        <p><strong>Dados do problema:</strong></p>
+                        <ul>
+                            <li>Vazão: Q = 120 L/s = 0,120 m³/s</li>
+                            <li>Diâmetro: D = 0,400 m</li>
+                            <li>Comprimento: L = 3.200 m</li>
+                            <li>Material: Ferro fundido dúctil usado (10 anos)</li>
+                            <li>Coeficiente C = 110 (conforme tabela para tubulação usada)</li>
+                        </ul>
+                        
+                        <p><strong>a) Velocidade de escoamento:</strong></p>
+                        <div class="formula">
+                            A = π × D²/4 = π × (0,400)²/4 = 0,1257 m²<br>
+                            V = Q/A = 0,120/0,1257 = 0,95 m/s
+                        </div>
+                        
+                        <p><strong>b) Perda de carga total:</strong></p>
+                        <p>Aplicando a fórmula de Hazen-Williams:</p>
+                        <div class="formula">
+                            hf = (10,674 × Q^1,852 × L) / (C^1,852 × D^4,871)<br>
+                            hf = (10,674 × (0,120)^1,852 × 3.200) / (110^1,852 × (0,400)^4,871)<br>
+                            hf = (10,674 × 0,00654 × 3.200) / (1.518,2 × 0,004096)<br>
+                            hf = 223,8 / 6,22 = 36,0 m
+                        </div>
+                        
+                        <p><strong>c) Perda de carga unitária:</strong></p>
+                        <div class="formula">
+                            J = hf/L = 36,0/3,2 = 11,25 m/km
+                        </div>
+                        
+                        <p><strong>d) Verificação das condições hidráulicas:</strong></p>
+                        <ul>
+                            <li>Velocidade: 0,95 m/s > 0,40 m/s ✓ (adequada para evitar sedimentação)</li>
+                            <li>Perda de carga unitária: 11,25 m/km > 10 m/km ✗ (ligeiramente acima do recomendado)</li>
+                        </ul>
+                        
+                        <div class="highlight">
+                            <p><strong>Interpretação dos resultados:</strong> A adutora apresenta velocidade adequada de 0,95 m/s, evitando problemas de sedimentação. No entanto, a perda de carga unitária de 11,25 m/km está ligeiramente acima do limite recomendado de 10 m/km, indicando que a tubulação está operando próximo ao limite de eficiência energética. Esta situação pode ser aceitável considerando que se trata de uma tubulação existente, mas deve ser monitorada.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="back-to-index" onclick="showSection('indice')">🏠 Voltar ao Índice</button>
+        </div>
+
+        <!-- REFERÊNCIAS -->
+        <div id="referencias" class="section">
+            <div class="referencias">
+                <h2>📚 REFERÊNCIAS</h2>
+                
+                <p><strong>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS.</strong> NBR 12218: Projeto de rede de distribuição de água para abastecimento público - Procedimento. Rio de Janeiro, 1994.</p>
+                
+                <p><strong>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS.</strong> NBR 12218: Projeto de rede de distribuição de água para abastecimento público - Procedimento. Rio de Janeiro, 2017.</p>
+                
+                <p><strong>FUNDAÇÃO NACIONAL DE SAÚDE.</strong> Manual de orientações técnicas para elaboração e apresentação de propostas e projetos para sistemas de abastecimento de água. Brasília: Funasa, 2017.</p>
+            </div>
+            <button class="back-to-index" onclick="showSection('indice')">🏠 Voltar ao Índice</button>
+        </div>
+
+        <!-- SOBRE ESTE EBOOK -->
+        <div id="sobre" class="section">
+            <div class="sobre">
+                <h2>🎓 SOBRE ESTE EBOOK</h2>
+                
+                <p>Este material foi desenvolvido como apoio didático para estudantes de Engenharia Civil em disciplinas relacionadas à hidráulica aplicada ao abastecimento de água. O conteúdo está alinhado com as normas técnicas brasileiras vigentes e apresenta explicações detalhadas dos conceitos fundamentais, complementadas por exemplos práticos contextualizados que facilitam a compreensão e aplicação dos conhecimentos.</p>
+                
+                <p>O ebook aborda desde os conceitos básicos do ciclo artificial da água até os aspectos técnicos específicos do dimensionamento de adutoras, fornecendo base sólida para o desenvolvimento profissional na área de saneamento básico. Todos os exemplos resolvidos foram cuidadosamente elaborados para demonstrar a aplicação prática dos conceitos teóricos em situações reais que o futuro engenheiro encontrará em sua carreira.</p>
+                
+                <p>Para aprofundamento dos conhecimentos, recomenda-se consultar sempre as normas técnicas atualizadas, literatura especializada complementar e participar de cursos de atualização profissional na área de saneamento básico.</p>
+                
+                <div class="highlight">
+                    <p style="text-align: center; font-size: 1.2em; font-weight: bold;">
+                        💧 Bons estudos! 📚
+                    </p>
+                </div>
+            </div>
+            <button class="back-to-index" onclick="showSection('indice')">🏠 Voltar ao Índice</button>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Esconder todas as seções
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar a seção selecionada
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Rolar para o topo
+            window.scrollTo(0, 0);
+        }
+
+        function toggleSolution(solutionId) {
+            const solution = document.getElementById(solutionId);
+            const button = solution.previousElementSibling;
+            
+            if (solution.style.display === 'none' || solution.style.display === '') {
+                solution.style.display = 'block';
+                button.textContent = '🔼 Ocultar resposta';
+                button.style.background = 'linear-gradient(135deg, #4caf50 0%, #388e3c 100%)';
+            } else {
+                solution.style.display = 'none';
+                button.textContent = '🔍 Clique para ver a resposta';
+                button.style.background = 'linear-gradient(135deg, #ff9800 0%, #f57c00 100%)';
+            }
+        }
+
+        // Inicializar todas as soluções como ocultas
+        document.addEventListener('DOMContentLoaded', function() {
+            const solutions = document.querySelectorAll('.example-solution');
+            solutions.forEach(solution => {
+                solution.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
